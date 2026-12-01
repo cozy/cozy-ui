@@ -253,6 +253,7 @@ Complete reference for CSS utility classes and component-specific classes in coz
 ```css
 .TwakeTheme--light    /* light theme */
 .TwakeTheme--dark     /* dark theme */
+.TwakeTheme--contrast /* high contrast theme */
 ```
 
 * * *

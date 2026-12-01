@@ -34,7 +34,7 @@ const main = async () => {
   })
   console.log('✅ Done. Screenshot directory prepared')
 
-  for (const theme of ['light', 'dark']) {
+  for (const theme of ['light', 'dark', 'contrast']) {
     console.log(`\n✨ Running process for '${theme}' theme...`)
     console.log('\n⌛ Preparing browser...')
 

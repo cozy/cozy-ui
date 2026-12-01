@@ -40,10 +40,12 @@ const opacityByTheme = {
     }
   }
 }
+opacityByTheme.contrast = opacityByTheme.light
 
 export const makePalette = type => {
   const paletteByTheme = {
-    type,
+    // Material UI only knows light and dark: high contrast is a light scheme
+    type: type === 'contrast' ? 'light' : type,
     primary: {
       light: getCssVariableValue('primaryColorLight', type),
       main: getCssVariableValue('primaryColor', type),
