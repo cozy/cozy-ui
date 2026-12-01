@@ -2,6 +2,9 @@
 @require '../settings/typography'
 @require '../tools/mixins'
 
+// CSS modules would rename the theme class
+$contrastTheme = cssmodules == true ? ':global(.TwakeTheme--contrast)' : '.TwakeTheme--contrast'
+
 /*------------------------------------*\
   Navigation
 \*------------------------------------*/
@@ -119,6 +122,14 @@ $nav-link
 
             +medium-screen()
                 color var(--primaryTextColor)
+
+        // High contrast outlines the active item. An inset shadow, not a
+        // border, so the item does not shift.
+        {$contrastTheme} &
+            box-shadow inset 0 0 0 1px var(--borderMainColor)
+
+            +medium-screen()
+                box-shadow none
 
 
     +medium-screen()

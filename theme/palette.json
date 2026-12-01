@@ -100,6 +100,33 @@
    "A900": "#1C1B1F"
   },
 
+  "Avatar": {
+   "sunrise": "#B36114",
+   "downy": "#0F856B",
+   "sugarCoral": "#E72333",
+   "pinkBonnet": "#C319E1",
+   "blueMana": "#047DB9",
+   "nightBlue": "#8C51EC",
+   "snowPea": "#1B8826",
+   "pluviophile": "#144BB8",
+   "cornflower": "#0F8573",
+   "paleGreen": "#717C0E",
+   "moonBlue": "#2371E7"
+  },
+  "ColorList": {
+   "purple": "#5F2EDC",
+   "lavender": "#7F5BE1",
+   "teal": "#025C6E",
+   "green": "#398462",
+   "turquoise": "#15828E",
+   "red": "#DC2E48",
+   "magenta": "#D91293",
+   "pink": "#E22248",
+   "amber": "#76520A",
+   "tan": "#4E361D",
+   "salmon": "#C34B18",
+   "yellow": "#936E10"
+  },
   "Common": {
     "white": "#fff",
     "black": "#000"

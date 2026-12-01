@@ -1,6 +1,9 @@
 import merge from 'lodash/merge'
 
+import { supportedColors as avatarColors } from '../Avatar/helpers'
+import { COLOR_LIST_NAMES } from '../ColorList/helpers'
 import { getCssVariableValue } from '../utils/color'
+import { capitalize } from '../utils/index'
 
 const opacityByTheme = {
   light: {
@@ -41,6 +44,14 @@ const opacityByTheme = {
   }
 }
 opacityByTheme.contrast = opacityByTheme.light
+
+const makeColorsFromCssVariables = ({ names, prefix, type }) =>
+  Object.fromEntries(
+    names.map(name => [
+      name,
+      getCssVariableValue(`${prefix}${capitalize(name)}`, type)
+    ])
+  )
 
 export const makePalette = type => {
   const paletteByTheme = {
@@ -130,7 +141,17 @@ export const makePalette = type => {
       paper: getCssVariableValue('paperBackgroundColor', type),
       contrast: getCssVariableValue('contrastBackgroundColor', type),
       selected: '#F5FAFF' // deprecated, should be removed. Use action.selected instead
-    }
+    },
+    avatar: makeColorsFromCssVariables({
+      names: avatarColors,
+      prefix: 'avatar',
+      type
+    }),
+    colorList: makeColorsFromCssVariables({
+      names: COLOR_LIST_NAMES,
+      prefix: 'colorList',
+      type
+    })
   }
 
   return merge(paletteByTheme, opacityByTheme[type])

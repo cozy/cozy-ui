@@ -45,7 +45,8 @@ const useStyles = makeStyles(theme => ({
     borderRadius: ({ size }) => radiusBySize[size],
     borderStyle: 'solid',
     borderWidth: 1,
-    borderColor: 'transparent',
+    borderColor:
+      theme.type === 'contrast' ? theme.palette.border.main : 'transparent',
     backgroundColor: theme.palette.background.default,
     '&:hover': {
       '&:not($disabled):not($focused)': {

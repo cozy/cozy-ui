@@ -2,13 +2,14 @@ import { Icon, Check, Palette } from '@linagora/twake-icons'
 import propTypes from 'prop-types'
 import React from 'react'
 
-import { COLORS } from './helpers'
+import { COLORS, getContrastColor } from './helpers'
 import Avatar from '../Avatar'
 import ButtonBase from '../ButtonBase'
 import Button from '../Buttons'
 import ImageList from '../ImageList'
 import ImageListItem from '../ImageListItem'
 import { useBreakpoints } from '../providers/Breakpoints'
+import { useTheme } from '../styles'
 
 const sizeToPx = {
   small: 21,
@@ -25,6 +26,7 @@ const ColorList = ({
   const { enabled: isCustomEnabled, ...customButtonProps } =
     customColorProps ?? {}
   const { isMobile } = useBreakpoints()
+  const theme = useTheme()
 
   const _size = size || (isMobile ? 'medium' : 'small')
   const avatarSize = sizeToPx[_size]
@@ -49,7 +51,10 @@ const ColorList = ({
             aria-pressed={selectedColor?.toUpperCase() === color}
             onClick={() => onClick?.(color)}
           >
-            <Avatar color={color} size={avatarSize}>
+            <Avatar
+              color={getContrastColor(theme, color) ?? color}
+              size={avatarSize}
+            >
               {selectedColor?.toUpperCase() === color ? (
                 <Icon icon={Check} size={iconSize} />
               ) : (
@@ -98,6 +103,7 @@ ColorList.propTypes = {
     'aria-pressed': propTypes.bool,
     'data-testid': propTypes.string
   }),
+  /** Called with the light hexadecimal value of the colour, in every theme */
   onClick: propTypes.func
 }
 
