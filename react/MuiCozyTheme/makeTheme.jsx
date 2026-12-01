@@ -1,6 +1,7 @@
 import { makeShadows } from './helpers'
 import { makePalette } from './makePalette'
 import { makeTypography } from './makeTypography'
+import { makeContrastOverrides } from './overrides/makeContrastOverrides'
 import { makeDarkOverrides } from './overrides/makeDarkOverrides'
 import { makeLightOverrides } from './overrides/makeLightOverrides'
 import isTesting from '../helpers/isTesting'
@@ -10,7 +11,7 @@ import { createNodeWithThemeCssVars } from '../utils/color'
 const makeOverridesByTheme = theme => ({
   light: makeLightOverrides(theme),
   dark: makeDarkOverrides(theme),
-  contrast: makeLightOverrides(theme)
+  contrast: makeContrastOverrides(theme)
 })
 
 const themesCommonConfig = {

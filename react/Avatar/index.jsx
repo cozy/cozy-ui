@@ -12,7 +12,7 @@ import {
 import { makeStyles } from '../styles'
 import { capitalize } from '../utils/index'
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles(theme => ({
   root: {
     width: ({ size }) => size,
     height: ({ size }) => size,
@@ -22,7 +22,11 @@ const useStyles = makeStyles(() => ({
     color: ({ color, textColor }) =>
       textColor ? textColor : color ? '#fff' : '', // We don't want avatar color to be theme responsive
     background: ({ color }) =>
-      supportedColors.includes(color) ? colorMapping[color] : color
+      supportedColors.includes(color)
+        ? theme.type === 'contrast'
+          ? theme.palette.avatar[color]
+          : colorMapping[color]
+        : color
   }
 }))
 

@@ -3,13 +3,17 @@ import PropTypes from 'prop-types'
 import React from 'react'
 
 import Avatar, { colorToGradient } from '../Avatar'
-import { COLORS } from '../ColorList/helpers'
+import { COLORS, getContrastColor } from '../ColorList/helpers'
+import { useTheme } from '../styles'
 
 const DEFAULT_COLOR = COLORS[4]
 
 const MemberGroupAvatar = ({ size, color = DEFAULT_COLOR, className }) => {
+  const theme = useTheme()
+  const background = getContrastColor(theme, color) ?? colorToGradient(color)
+
   return (
-    <Avatar size={size} color={colorToGradient(color)} className={className}>
+    <Avatar size={size} color={background} className={className}>
       <Icon icon={Peoples} />
     </Avatar>
   )
