@@ -11,7 +11,7 @@ const MuiCozyTheme = ({ type, children }) => {
 }
 
 MuiCozyTheme.propTypes = {
-  type: PropTypes.oneOf(['light', 'dark'])
+  type: PropTypes.oneOf(['light', 'dark', 'contrast'])
 }
 
 MuiCozyTheme.defaultProps = {

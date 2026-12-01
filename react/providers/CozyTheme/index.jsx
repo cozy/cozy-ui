@@ -10,7 +10,7 @@ import useMediaQuery from '../../hooks/useMediaQuery'
 export const CozyThemeContext = createContext()
 
 /**
- * @returns {{ type: 'light'|'dark', isLight: boolean }}
+ * @returns {{ type: 'light'|'dark'|'contrast', isLight: boolean }}
  */
 export const useCozyTheme = () => {
   const context = useContext(CozyThemeContext)
@@ -36,7 +36,7 @@ const CozyTheme = ({ type, className, ignoreItself, children }) => {
   const deviceThemeType = useMediaQuery('(prefers-color-scheme: dark)')
     ? 'dark'
     : 'light'
-  const filteredSettingsThemeType = ['light', 'dark'].includes(type)
+  const filteredSettingsThemeType = ['light', 'dark', 'contrast'].includes(type)
     ? type
     : undefined
 
@@ -46,7 +46,8 @@ const CozyTheme = ({ type, className, ignoreItself, children }) => {
     <CozyThemeContext.Provider
       value={{
         type: _type,
-        isLight: _type === 'light'
+        // High contrast is a light scheme
+        isLight: _type !== 'dark'
       }}
     >
       <MuiCozyTheme type={_type}>
@@ -64,7 +65,7 @@ const CozyTheme = ({ type, className, ignoreItself, children }) => {
 }
 
 CozyTheme.propTypes = {
-  type: PropTypes.oneOf(['light', 'dark', 'auto']),
+  type: PropTypes.oneOf(['light', 'dark', 'contrast', 'auto']),
   /** Causes this element's children to appear as if they were direct children of the element's parent, ignoring the element itself. */
   ignoreItself: PropTypes.bool,
   className: PropTypes.string,

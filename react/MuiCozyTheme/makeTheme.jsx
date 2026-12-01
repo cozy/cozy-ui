@@ -9,7 +9,8 @@ import { createNodeWithThemeCssVars } from '../utils/color'
 
 const makeOverridesByTheme = theme => ({
   light: makeLightOverrides(theme),
-  dark: makeDarkOverrides(theme)
+  dark: makeDarkOverrides(theme),
+  contrast: makeLightOverrides(theme)
 })
 
 const themesCommonConfig = {

@@ -1,0 +1,57 @@
+palette=json('../../theme/palette.json', { hash: true })
+
+// @stylint off
+
+// High contrast, a light scheme from the "Contrast grey" mode of the Figma
+// library: it starts from the light theme and only sets what changes.
+.TwakeTheme--contrast
+    $ink = palette.Grey['A900']
+
+    --primaryColorLight palette.Grey['A200']
+    --primaryColor palette.Grey['900']
+    --primaryColorDark palette.Grey['A400']
+    --primaryBackground alpha(palette.Grey['900'], 0.12) // only for deprecated Info & Alerter
+
+    --secondaryColorLight palette.Secondary['300']
+    --secondaryColor palette.Secondary['700']
+    --secondaryColorDark palette.Secondary['900']
+    --secondaryBackground alpha(palette.Secondary['700'], 0.12) // only for deprecated Info & Alerter
+
+    --paperBackgroundColor palette.Grey['50']
+
+    --primaryTextColor palette.Grey['900']
+    --secondaryTextColor palette.Grey['800']
+    --disabledTextColor palette.Grey['700']
+    --hintTextColor palette.Grey['700']
+    --iconTextColor palette.Grey['800']
+
+    --actionColorActive palette.Grey['800']
+    --actionColorDisabled alpha($ink, 0.24)
+    --actionColorDisabledBackground alpha($ink, 0.24)
+
+    --borderMainColor palette.Grey['700']
+    --borderDisabledColor alpha($ink, 0.3)
+    --borderGhostColor alpha($ink, 0.48)
+    --borderGhostDisabledColor alpha($ink, 0.24)
+
+    --dividerColor palette.Grey['600']
+
+    --successColorLight palette.Success['100']
+    --successColor palette.Success['800']
+    --successColorDark palette.Success['900']
+    --successBackground alpha(palette.Success['800'], 0.12) // only for deprecated Info & Alerter
+
+    --warningColorLight palette.Warning['50']
+    --warningColor palette.Warning['800']
+    --warningColorDark palette.Warning['900']
+
+    --errorColorLight palette.Error['100']
+    --errorColor palette.Error['700']
+    --errorColorDark palette.Error['900']
+    --errorBackground alpha(palette.Error['700'], 0.12)
+
+    --infoColorLight palette.Info['100']
+    --infoColor palette.Info['800']
+    --infoColorDark palette.Info['900']
+
+// @stylint on
