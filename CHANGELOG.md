@@ -1,3 +1,20 @@
+# [148.0.0](https://github.com/cozy/cozy-ui/compare/v147.0.0...v148.0.0) (2026-12-02)
+
+
+### Features
+
+* Adapt components to the contrast theme ([49c4153](https://github.com/cozy/cozy-ui/commit/49c4153af67c12bf23c0b873c25a763e1f1a9126))
+* Add a high-contrast theme ([eba06d0](https://github.com/cozy/cozy-ui/commit/eba06d03fadd15304f4bcca1321c33c417ed8939)), closes [hi#contrast](https://github.com/hi/issues/contrast)
+
+
+### BREAKING CHANGES
+
+* `useCozyTheme().type` can now be `contrast`, and
+`isLight` is true for it. Where only light or dark matters, read
+`isLight` or map `contrast` to `light`.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 # [147.0.0](https://github.com/cozy/cozy-ui/compare/v146.7.3...v147.0.0) (2026-11-26)
 
 
