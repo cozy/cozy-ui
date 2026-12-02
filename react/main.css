@@ -7051,6 +7051,14 @@ body {
     color: var(--primaryTextColor);
   }
 }
+.TwakeTheme--contrast .c-nav-link--3mK6W.is-active--2D0jN {
+  box-shadow: inset 0 0 0 1px var(--borderMainColor);
+}
+@media (max-width: 63.938rem) {
+  .TwakeTheme--contrast .c-nav-link--3mK6W.is-active--2D0jN {
+    box-shadow: none;
+  }
+}
 @media (max-width: 63.938rem) {
   .c-nav-link--3mK6W {
     display: block;
