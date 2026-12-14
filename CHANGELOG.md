@@ -1,3 +1,10 @@
+## [148.0.1](https://github.com/cozy/cozy-ui/compare/v148.0.0...v148.0.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **MemberAutocomplete:** Keep the send button in place with a long chip ([ce7208b](https://github.com/cozy/cozy-ui/commit/ce7208b867a0446a8209469c9c73c0abdc32d2ab))
+
 # [148.0.0](https://github.com/cozy/cozy-ui/compare/v147.0.0...v148.0.0) (2026-12-02)
 
 
