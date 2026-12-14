@@ -22,6 +22,9 @@ import { makeStyles } from '../styles'
 const LIMIT_TAGS = 3
 
 const useStyles = makeStyles({
+  root: {
+    minWidth: 0
+  },
   inputRoot: {
     '&&': {
       padding: '.375rem .5625rem',
@@ -129,6 +132,7 @@ const MemberAutocomplete = ({
         <Autocomplete
           className="u-flex-grow-1"
           classes={{
+            root: classes.root,
             inputRoot: classes.inputRoot,
             input: classes.input,
             paper: 'u-mv-half u-bdrs-4',
@@ -198,7 +202,7 @@ const MemberAutocomplete = ({
         />
         {isSubmitShown && (
           <Buttons
-            className={cx('u-ml-1', classes.submit)}
+            className={cx('u-ml-1 u-flex-shrink-0', classes.submit)}
             label={t('MemberAutocomplete.send')}
             disabled={disabled || !hasMembersToSend}
             onClick={onSubmit}
