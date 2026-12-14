@@ -25,6 +25,7 @@ const screenshotKSSStyleguide = async (page, args) => {
   for (const link of links) {
     await page
     await page.goto(resolveLink(link))
+    await page.evaluate(() => document.fonts.ready)
 
     const sections = Array.from(await page.$$('.kss-section--depth-2')).concat(
       Array.from(await page.$$('.kss-section--depth-3'))

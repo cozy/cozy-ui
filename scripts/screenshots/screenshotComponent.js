@@ -26,6 +26,7 @@ const screenshotComponent = async (page, options) => {
   await page.addStyleTag({
     content: '.twake-icon--spin { animation: none !important; }'
   })
+  await page.evaluate(() => document.fonts.ready)
   await sleep(200) // to be sure the page is entirely loaded
 
   const getScreenshotName =
