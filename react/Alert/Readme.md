@@ -62,6 +62,28 @@ const initialVariants = [{
 </Variants>
 ```
 
+### Side of the action
+
+```jsx
+import Alert from 'cozy-ui/transpiled/react/Alert'
+import Button from 'cozy-ui/transpiled/react/Buttons'
+
+;
+
+<>
+  {['end', 'start', 'center'].map(side => (
+    <Alert
+      key={side}
+      className="u-mb-1"
+      block={side}
+      action={<Button variant="text" size="small" label="Empty trash now" />}
+    >
+      {`block="${side}"`}: all messages in Trash will be deleted if you reach limited storage.
+    </Alert>
+  ))}
+</>
+```
+
 ### Colors
 
 ```jsx
