@@ -168,7 +168,7 @@
     "date-fns": "2.30.0",
     "hammerjs": "^2.0.8",
     "intersection-observer": "0.11.0",
-    "mui-bottom-sheet": "https://github.com/cozy/mui-bottom-sheet.git#v1.0.12",
+    "mui-bottom-sheet": "https://github.com/cozy/mui-bottom-sheet/archive/5205dae049fdf37f4bc27e5b5dc8c4746c387c90.tar.gz",
     "node-polyglot": "^2.5.0",
     "normalize.css": "^8.0.0",
     "patch-package": "^8.0.0",
