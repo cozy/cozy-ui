@@ -1,3 +1,10 @@
+## [148.0.2](https://github.com/cozy/cozy-ui/compare/v148.0.1...v148.0.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* Take mui-bottom-sheet as an archive, not as a Git repository ([18630ee](https://github.com/cozy/cozy-ui/commit/18630ee8bcbbaf87c99631fb5a008b99f4beb85f))
+
 ## [148.0.1](https://github.com/cozy/cozy-ui/compare/v148.0.0...v148.0.1) (2026-12-14)
 
 
