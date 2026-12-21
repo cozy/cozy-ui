@@ -17,6 +17,7 @@ import { memberPropType, rolesPropType } from '../MemberRow/propTypes'
 import TextField from '../TextField'
 import Typography from '../Typography'
 import { getRandomUUID } from '../helpers/getRandomUUID'
+import useBreakpoints from '../providers/Breakpoints'
 import { makeStyles } from '../styles'
 
 const LIMIT_TAGS = 3
@@ -79,6 +80,7 @@ const MemberAutocomplete = ({
 }) => {
   useExtendI18n(locales)
   const { t } = useI18n()
+  const { isMobile } = useBreakpoints()
   const [inputId] = useState(getRandomUUID)
   const [inputValue, setInputValue] = useState('')
   const [actionsWidth, setActionsWidth] = useState(0)
@@ -128,7 +130,12 @@ const MemberAutocomplete = ({
           {title}
         </Typography>
       )}
-      <div className="u-flex u-flex-items-start">
+      <div
+        className={cx(
+          'u-flex',
+          isMobile ? 'u-flex-column' : 'u-flex-items-start'
+        )}
+      >
         <Autocomplete
           className="u-flex-grow-1"
           classes={{
@@ -202,9 +209,19 @@ const MemberAutocomplete = ({
         />
         {isSubmitShown && (
           <Buttons
-            className={cx('u-ml-1 u-flex-shrink-0', classes.submit)}
+            className={
+              isMobile
+                ? 'u-mt-half'
+                : cx('u-ml-1 u-flex-shrink-0', classes.submit)
+            }
+            size={isMobile ? 'large' : 'medium'}
+            fullWidth={isMobile}
             label={t('MemberAutocomplete.send')}
             disabled={disabled || !hasMembersToSend}
+            // On mobile, leaving the field moves the send button, under it, away from the finger:
+            // the field keeps the focus until the button is released, else the tap would be lost
+            onMouseDown={event => isMobile && event.preventDefault()}
+            onMouseUp={event => isMobile && event.currentTarget.focus()}
             onClick={onSubmit}
           />
         )}

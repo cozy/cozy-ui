@@ -7,6 +7,7 @@ The field only gets display data, as `MemberRow`: the app turns its own contacts
 * Two members with the same `id` or the same `email`, whatever its case, are the same person: a typed email gives the suggested or picked contact with this email, and is never added twice.
 * The role menu shows in the field when both `roles` and `role` are given.
 * Out of focus, the field collapses to its first three members and a `+N` counter.
+* On mobile, the send button takes the full width under the field.
 * The label of the send button can be replaced in the app's locales with the `MemberAutocomplete.send` key.
 
 ### Demo
