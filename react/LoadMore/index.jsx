@@ -4,8 +4,6 @@ import React, { useState, useEffect, useRef, useCallback } from 'react'
 import Button from '../Buttons'
 import Spinner from '../Spinner'
 
-import 'intersection-observer' // polyfill for safari (mobile and desktop)
-
 const LoadMore = ({ fetchMore, label }) => {
   const [isLoading, setIsLoading] = useState(false)
   const elementRef = useRef()
@@ -27,6 +25,9 @@ const LoadMore = ({ fetchMore, label }) => {
   )
 
   useEffect(() => {
+    // Without IntersectionObserver, as in jsdom, the button alone loads more
+    if (typeof IntersectionObserver === 'undefined') return
+
     const observer = new IntersectionObserver(checkIntersectionsEntries)
     /*
       The ref value 'elementRef.current' will likely have changed by the time this effect cleanup function runs
