@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import React from 'react'
+import userEvent from '@testing-library/user-event'
+import React, { useState } from 'react'
 
 import MemberAutocomplete from '.'
 import DemoProvider from '../providers/DemoProvider'
@@ -103,5 +104,67 @@ describe('MemberAutocomplete', () => {
 
     fireEvent.change(input, { target: { value: 'bob@example.com' } })
     expect(send).toBeEnabled()
+  })
+
+  describe('on mobile', () => {
+    const initialWidth = window.innerWidth
+
+    beforeEach(() => {
+      window.innerWidth = 393
+    })
+
+    afterEach(() => {
+      window.innerWidth = initialWidth
+    })
+
+    const setupMobile = () => {
+      const onSubmit = jest.fn()
+      const InviteField = () => {
+        const [members, setMembers] = useState([{ id: 'alice', name: 'Alice' }])
+
+        return (
+          <MemberAutocomplete
+            value={members}
+            getMembersFromText={getMembersFromText}
+            onChange={setMembers}
+            onSubmit={() => onSubmit(members.map(member => member.id))}
+          />
+        )
+      }
+      render(
+        <DemoProvider>
+          <InviteField />
+        </DemoProvider>
+      )
+
+      return {
+        onSubmit,
+        input: screen.getByRole('textbox'),
+        send: screen.getByRole('button', { name: 'Send' })
+      }
+    }
+
+    it('moves the focus to the send button once it is released', async () => {
+      const user = userEvent.setup()
+      const { input, send } = setupMobile()
+      await user.click(input)
+
+      await user.pointer({ keys: '[MouseLeft>]', target: send })
+      expect(input).toHaveFocus()
+
+      await user.pointer({ keys: '[/MouseLeft]', target: send })
+      expect(send).toHaveFocus()
+    })
+
+    it('sends the typed email with the picked members', async () => {
+      const user = userEvent.setup()
+      const { onSubmit, input, send } = setupMobile()
+
+      await user.type(input, 'bob@cozy.cc')
+      await user.click(send)
+
+      expect(onSubmit).toHaveBeenCalledTimes(1)
+      expect(onSubmit).toHaveBeenCalledWith(['alice', 'bob@cozy.cc'])
+    })
   })
 })
