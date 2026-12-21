@@ -36,10 +36,10 @@ const EmptyMembers = () => {
       )}
     >
       <EmptyMembersIllustration width={59} height={37} />
-      <Typography variant="body2" className="u-mt-half">
+      <Typography variant="body2" align="center" className="u-mt-half">
         {t('MemberList.empty.title')}
       </Typography>
-      <Typography variant="caption" color="textSecondary">
+      <Typography variant="caption" color="textSecondary" align="center">
         {t('MemberList.empty.subtitle')}
       </Typography>
     </div>
