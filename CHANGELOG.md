@@ -1,3 +1,16 @@
+# [148.1.0](https://github.com/cozy/cozy-ui/compare/v148.0.2...v148.1.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* **MemberList:** Center the texts of the empty state ([f4cad03](https://github.com/cozy/cozy-ui/commit/f4cad03c8e7e0b54f7e441c9371612b7b3fe02e2))
+
+
+### Features
+
+* **MemberAutocomplete:** Put the send button under the field on mobile ([85c616d](https://github.com/cozy/cozy-ui/commit/85c616dd84b0756301335db12dc108dcb2e36b35))
+* **MemberList:** Make the empty state taller on mobile ([9d36c12](https://github.com/cozy/cozy-ui/commit/9d36c122d95730e85c7ad1164d1d15159fb1be37))
+
 ## [148.0.2](https://github.com/cozy/cozy-ui/compare/v148.0.1...v148.0.2) (2026-12-15)
 
 
