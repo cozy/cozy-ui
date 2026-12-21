@@ -14,6 +14,10 @@ const useStyles = makeStyles(theme => ({
       theme.palette.secondary.main,
       theme.palette.action.hoverOpacity
     )
+  },
+  mobileRoot: {
+    paddingTop: '4.5rem',
+    paddingBottom: '4.5rem'
   }
 }))
 
@@ -26,8 +30,8 @@ const EmptyMembers = () => {
   return (
     <div
       className={cx(
-        'u-flex u-flex-column u-flex-items-center u-pv-2 u-ph-1 u-bdrs-6',
-        isMobile ? 'u-mh-1' : 'u-mh-2',
+        'u-flex u-flex-column u-flex-items-center u-ph-1 u-bdrs-6',
+        isMobile ? cx('u-mh-1', classes.mobileRoot) : 'u-mh-2 u-pv-2',
         classes.root
       )}
     >
