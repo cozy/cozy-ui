@@ -1,3 +1,10 @@
+## [148.1.1](https://github.com/cozy/cozy-ui/compare/v148.1.0...v148.1.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **LoadMore:** Remove the intersection-observer polyfill ([605eeca](https://github.com/cozy/cozy-ui/commit/605eeca559b5d2c8c1d40cfb30df2d0203d5d621))
+
 # [148.1.0](https://github.com/cozy/cozy-ui/compare/v148.0.2...v148.1.0) (2026-12-21)
 
 
